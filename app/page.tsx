@@ -1,65 +1,143 @@
-import Image from "next/image";
+"use client"
+
+import { Button } from "@mui/material";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+
+  const data = [
+    {
+      id: 1,
+      name: "Premium Wireless Headphones",
+      description: "Noise-cancelling headphones with premium sound quality",
+      price: 5000,
+      image:
+        "https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      inventory: 5,
+      color: "Black",
+      cart : 1
+    },
+    {
+      id: 2,
+      name: "Smart Fitness Tracker",
+      description: "Track your fitness goals with this advanced tracker",
+      price: 5999.99,
+      image:
+        "https://images.pexels.com/photos/4397841/pexels-photo-4397841.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      inventory: 8,
+      color: "Navy Blue",
+      cart : 1
+    },
+    {
+      id: 3,
+      name: "Portable Bluetooth Speaker",
+      description: "High-quality portable speaker with 20 hours of battery life",
+      price: 3200.5,
+      image:
+        "https://images.pexels.com/photos/1279107/pexels-photo-1279107.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      inventory: 12,
+      color: "Gray",
+      cart : 1
+    },
+    {
+      id: 4,
+      name: "Ultralight Laptop",
+      description: "Powerful and lightweight laptop for professionals",
+      price: 59999.99,
+      image:
+        "https://images.pexels.com/photos/18105/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      inventory: 3,
+      color: "Silver",
+      cart : 1
+    },
+  ]
+  const [items, setItems] = useState([]);
+  const [itemCount, setitemCount] = useState(0);
+  const [peritemCount, setperitemCount] = useState(0);
+  const [orderAmount, setOrderAmount] = useState(0);
+  const [flip, stFlip] = useState(0);
+  const tax = orderAmount * 0.3;
+  const totalAmount = orderAmount + tax;
+  useEffect(() => {
+    const calculateTotal = () => {
+      {
+        data.map(i => {
+          setOrderAmount(prev => prev + i.price)
+        })
+      }
+    }
+    const itemcountcal = () =>{
+      {
+        data.map(i => {
+          setitemCount(prev => prev + 1)
+        })
+      }
+    }
+    calculateTotal()
+    itemcountcal()
+  }, [])
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="b-3 b-white w-40vw">
+      <div className="border-1 border-white">
+        <h1>Your Shopping cart</h1>
+        <p>{itemCount} items in your cart</p>
+      </div>
+
+      <div>
+        {data.map(i =>
+          <div key={i.id} className="b-1 p-10">
+            <div>${i.id}</div>
+            <div>${i.name}</div>
+            <div>${i.description}</div>
+            <div>${i.price}</div>
+            {/* <div>${i.image}</div> */}
+            {/* <image src="i.image" */}
+            <div>${i.inventory}</div>
+            <div>${i.color}</div>
+            <Button variant="contained" onClick={e => {
+              setOrderAmount(prev => prev + i.price )
+              i.cart = i.cart +1;
+            
+
+              // setperitemCount(prev => prev +1)
+            }}>Add more </Button>
+            <Button variant="contained" onClick={e =>{
+              setOrderAmount(prev => prev - i.price)
+              i.cart = i.cart +1;
+              // setperitemCount(prev => prev -1)
+            }}>Remove one </Button>
+            <div>currently added {i.cart}</div>
+            
+
+          </div>
+        )}
+      </div>
+
+      <div className="p-10 m-10 b-3 b-white">
+        Order Summary
+        <div>
+          <div>items: {itemCount}</div>
+          <div>{orderAmount}</div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div>
+          <div>Shopping & Handling</div>
+          <div>FREE</div>
         </div>
-      </main>
+        <div>
+          <div>Estimated Tax : </div>
+          <div>{tax}</div>
+        </div>
+        <div>
+          <div>Order Total : </div>
+          <div>{totalAmount}</div>
+        </div>
+
+
+
+        <Button variant="outlined">Proceed to checkout</Button>
+
+
+      </div>
     </div>
   );
 }
